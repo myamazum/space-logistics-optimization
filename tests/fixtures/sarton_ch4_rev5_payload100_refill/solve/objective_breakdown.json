@@ -1,0 +1,38 @@
+{
+  "schema_version": "sarton_ch4_objective_breakdown.v1",
+  "scenario_id": "sarton_ch4_shortterm_visible",
+  "service_selection_policy": "mandatory_list",
+  "mandatory_services": [
+    "INSPECTION_UFO2",
+    "REFUEL_INTELSAT11",
+    "INSPECTION_ECHOSTAR12",
+    "REFUEL_ECHOSTAR14"
+  ],
+  "objective_value": 36893756.050000004,
+  "components_usd": {
+    "revenue": 50000000.0,
+    "launch_cost": 0.0,
+    "pdm_cost": 0.0,
+    "delay_cost": 940000.0,
+    "depot_operating_cost": 0.0,
+    "servicer_operating_cost": 6422000.0,
+    "route_cost": 5744243.949999999,
+    "profit": 36893756.05
+  },
+  "service_revenue_usd": {
+    "INSPECTION_UFO2": 10000000.0,
+    "REFUEL_INTELSAT11": 15000000.0,
+    "INSPECTION_ECHOSTAR12": 10000000.0,
+    "REFUEL_ECHOSTAR14": 15000000.0
+  },
+  "service_delay_cost_usd": {
+    "INSPECTION_UFO2": 70000.0,
+    "REFUEL_INTELSAT11": 400000.0,
+    "INSPECTION_ECHOSTAR12": 70000.0,
+    "REFUEL_ECHOSTAR14": 400000.0
+  },
+  "route_cost_usd_by_vehicle": {
+    "S1": 2582470.56,
+    "S2": 3161773.3899999997
+  }
+}

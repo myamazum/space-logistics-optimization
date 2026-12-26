@@ -1,0 +1,1146 @@
+{
+  "solver": "pyscipopt",
+  "lp_path": "/home/myamazum/gatech/space-logistics-optimization/analysis/v4_rev43/payload_sensitivity/payload100_refill/solve/sarton_ch4_payload100_refill.lp",
+  "status": "optimal",
+  "solution_count": 3,
+  "has_solution": true,
+  "objective_value": 36893756.050000004,
+  "nodes": 1,
+  "gap": 0.0,
+  "primal_bound": 36893756.050000004,
+  "dual_bound": 36893756.050000004,
+  "solving_time": 1.281317,
+  "selected_variables": [
+    {
+      "name": "h((_INSPECTION_UFO2____S2___12))",
+      "value": 1.0
+    },
+    {
+      "name": "h((_REFUEL_INTELSAT11____S1___12))",
+      "value": 1.0
+    },
+    {
+      "name": "h((_INSPECTION_ECHOSTAR12____S2___22))",
+      "value": 1.0
+    },
+    {
+      "name": "h((_REFUEL_ECHOSTAR14____S1___32))",
+      "value": 1.0
+    },
+    {
+      "name": "y_q((_S1___12__10___HT_4DAY_))",
+      "value": 1.0
+    },
+    {
+      "name": "y_q((_S1___17__8___HT_4DAY_))",
+      "value": 1.0
+    },
+    {
+      "name": "y_q((_S1___48__28___HT_4DAY_))",
+      "value": 1.0
+    },
+    {
+      "name": "y_q((_S2___19__10___HT_4DAY_))",
+      "value": 1.0
+    },
+    {
+      "name": "y_q((_S2___38__17___HT_4DAY_))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__0))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__1))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__2))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__3))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__4))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__5))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__6))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__7))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__8))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__9))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__10))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__11))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__12))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__13))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__14))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__15))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__16))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__17))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__18))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__19))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__20))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__21))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__22))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__23))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__24))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__25))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__26))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__27))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__28))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__29))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__30))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__31))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__32))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__33))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__34))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__35))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__36))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__37))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__38))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__39))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__40))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__41))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__42))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__43))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__44))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__45))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__46))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__47))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__48))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__49))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__50))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__51))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__52))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__53))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__54))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__55))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__56))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__57))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__58))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__59))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__60))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__61))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S4___7__62))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___1__0))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___1__1))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___1__2))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___1__3))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___1__4))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___1__5))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___1__6))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___1__7))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___1__8))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___1__9))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___3__12))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___3__13))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___3__14))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___3__15))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___3__16))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__19))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__20))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__21))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__22))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__23))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__24))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__25))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__26))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__27))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__28))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__29))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__30))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__31))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__32))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__33))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__34))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__35))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__36))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__37))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__38))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__39))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__40))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__41))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__42))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__43))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__44))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__45))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__46))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__47))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__48))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__49))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__50))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__51))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__52))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__53))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__54))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__55))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__56))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__57))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__58))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__59))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__60))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__61))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___6__62))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___19__10))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S2___38__17))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___1__0))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___1__1))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___1__2))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___1__3))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___1__4))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___1__5))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___1__6))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___1__7))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___4__12))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___4__13))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___4__14))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___4__15))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___4__16))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___4__17))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___4__18))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___4__19))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___4__20))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___4__21))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___4__22))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___4__23))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___4__24))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___4__25))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___4__26))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___4__27))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___8__30))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___8__31))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___8__32))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___8__33))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___8__34))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___8__35))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___8__36))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___8__37))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___8__38))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___8__39))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___8__40))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___8__41))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___8__42))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___8__43))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___8__44))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___8__45))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___8__46))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___8__47))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___8__48))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___8__49))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___8__50))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___8__51))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___8__52))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___8__53))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___8__54))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___8__55))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___8__56))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___8__57))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___8__58))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___8__59))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___8__60))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___8__61))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___8__62))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___12__10))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___17__8))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S1___48__28))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__0))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__1))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__2))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__3))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__4))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__5))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__6))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__7))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__8))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__9))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__10))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__11))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__12))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__13))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__14))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__15))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__16))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__17))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__18))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__19))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__20))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__21))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__22))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__23))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__24))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__25))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__26))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__27))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__28))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__29))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__30))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__31))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__32))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__33))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__34))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__35))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__36))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__37))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__38))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__39))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__40))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__41))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__42))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__43))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__44))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__45))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__46))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__47))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__48))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__49))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__50))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__51))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__52))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__53))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__54))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__55))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__56))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__57))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__58))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__59))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__60))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__61))",
+      "value": 1.0
+    },
+    {
+      "name": "y_plus((_S3___5__62))",
+      "value": 1.0
+    },
+    {
+      "name": "payload_load_at_depot((_S1___10))",
+      "value": 200.0
+    }
+  ],
+  "model_stats": {
+    "variables_by_component": {
+      "b": 1260,
+      "customer_received_payload": 504,
+      "depot_payload_inventory": 63,
+      "h": 80,
+      "payload_delivered": 80,
+      "payload_load_at_depot": 252,
+      "payload_onboard": 252,
+      "x_minus_c": 0,
+      "x_minus_i": 0,
+      "x_plus_c": 0,
+      "x_plus_i": 0,
+      "y_minus": 20412,
+      "y_plus": 20412,
+      "y_q": 1264
+    },
+    "constraints_by_component": {
+      "at_most_once": 5,
+      "at_most_one_service": 315,
+      "at_most_one_service_per_vehicle_time": 252,
+      "avail_y_plus": 20412,
+      "b_define": 1260,
+      "concurrency_c": 0,
+      "concurrency_i": 0,
+      "customer_commission_limit": 0,
+      "customer_commission_precede_decom": 0,
+      "customer_commission_precede_service": 0,
+      "customer_deploy_limit": 0,
+      "hold_during_service": 1260,
+      "initial_location": 36,
+      "mandatory_service": 4,
+      "mass_balance_c": 0,
+      "mass_balance_i": 0,
+      "mass_balance_y": 0,
+      "one_arc_per_time": 252,
+      "parking_capacity": 0,
+      "parking_service_sync": 0,
+      "parking_vehicle_limit": 0,
+      "payload_capacity": 252,
+      "payload_customer_balance": 496,
+      "payload_customer_initial": 8,
+      "payload_delivery_link": 80,
+      "payload_depot_balance": 62,
+      "payload_depot_initial": 1,
+      "payload_initial": 4,
+      "payload_load_gate": 252,
+      "payload_vehicle_balance": 248,
+      "q_avail": 0,
+      "q_link": 0,
+      "q_match": 18144,
+      "service_completion_guard": 0,
+      "tool_gate": 5040,
+      "transform_c": 0,
+      "transform_i": 0,
+      "transform_y": 20412,
+      "vehicle_flow_continuity": 2232
+    },
+    "variables_total": 44579,
+    "constraints_total": 71027,
+    "y_q_count": 1264,
+    "y_q_dense_upper_bound": 36288,
+    "y_q_sparsity_ratio": 0.034832451499118164,
+    "sparse_yq": true,
+    "nonself_arc_time_slots_with_no_route": 17512,
+    "dataset_module": "data.dataset_sarton_ch4_shortterm_visible",
+    "gmcnf_path": "src/gmcnf_oos_rev2.py",
+    "scenario_id": "sarton_ch4_shortterm_visible",
+    "service_selection_policy": "mandatory_list",
+    "mandatory_services": [
+      "INSPECTION_UFO2",
+      "REFUEL_INTELSAT11",
+      "INSPECTION_ECHOSTAR12",
+      "REFUEL_ECHOSTAR14"
+    ],
+    "route_filter": "cpnz3_pruned",
+    "route_model": {
+      "kind": "canonical_route_table",
+      "path": "/home/myamazum/gatech/cpn-z3-solver-dev/config/v4/sarton/canonical/sarton_ch4_route_opportunities.csv",
+      "route_filter": "cpnz3_pruned",
+      "route_rows_loaded": 1236,
+      "route_rows_filtered": 6108,
+      "unavailable_default": 0.0
+    },
+    "sets": {
+      "N": 9,
+      "A": 81,
+      "T": 63,
+      "V": 4,
+      "S": 5,
+      "K_C": 0,
+      "K_I": 0,
+      "K_tools": 4,
+      "V_serv": 4,
+      "V_depot": 0,
+      "N_c": 8,
+      "N_p": 1,
+      "N_e": 0,
+      "Q": 2
+    }
+  },
+  "objective_breakdown_json": "/home/myamazum/gatech/space-logistics-optimization/analysis/v4_rev43/payload_sensitivity/payload100_refill/solve/objective_breakdown.json",
+  "candidate_json": "/home/myamazum/gatech/space-logistics-optimization/analysis/v4_rev43/payload_sensitivity/payload100_refill/candidates/mandatory4_payload100_refill_candidate_v4.json"
+}

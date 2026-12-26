@@ -1,0 +1,14 @@
+# Direct dependency lock used by the V7 clean-install audit.
+numpy==2.4.6
+pandas==3.0.3
+pydantic==2.13.4
+PyYAML==6.0.3
+pytest==8.4.2
+nbconvert==7.17.1
+ipykernel==7.3.0
+matplotlib==3.10.7
+pyomo==6.10.0
+pyscipopt==6.2.1
+highspy==1.11.0
+scipy==1.16.0
+plotly==5.20.0

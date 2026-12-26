@@ -1,0 +1,30 @@
+{
+  "claim_status": "PASS",
+  "claims": {
+    "bounded_witness_set_lower_bound": true,
+    "cpnz3_free_search_optimality": false,
+    "cpnz3_free_witnesses_saved": true,
+    "cpnz3_fixed_candidate_sat": true,
+    "exact_route_service_action_set_verified": true,
+    "exact_sarton_private_dataset_reproduction": false,
+    "full_milp_objective_comparable_to_free_witness_score": false,
+    "state_trace_fixed_to_milp_values": false,
+    "transfer_amounts_fixed_to_milp_values": false,
+    "vehicle_bipropellant_depot_refill": false,
+    "wet_mass_dependent_route_consumption": false
+  },
+  "objective_contract": "sarton_ch4_action_profit_usd.v1",
+  "research_release": "rev7-final",
+  "scenario_id": "sarton_ch4_visible_labeled_8_geo",
+  "schema_version": "sarton_ch4.v7_claim_matrix.v1",
+  "score_unit": "USD",
+  "status_contract": {
+    "auxiliary_analysis_status": "UNKNOWN_TIMEOUT",
+    "legacy_status": "PASS_WITH_LIMITATIONS",
+    "release_status": "PASS",
+    "schema_version": "sarton_ch4.v7_status_contract.v1",
+    "scope_status": "DECLARED_SCOPE",
+    "solution_space_status": "LOWER_BOUND_ONLY",
+    "verification_status": "PASS"
+  }
+}

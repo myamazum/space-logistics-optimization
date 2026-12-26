@@ -1,0 +1,26 @@
+{
+  "cpn": {
+    "repo": "myamazum/cpn-z3-solver-dev",
+    "commit": "f183c1799257e9a85a024ec0b5b8dcbe18860dee",
+    "tree": "af5fb0d42e25146758b2a71d2356a1222555ac84",
+    "version": "3.0.0",
+    "input_blobs": {
+      "config/v4/sarton/canonical/sarton_ch4_route_opportunities.csv": "f0c258e101a6f06295a2354aa5641d2c114aae15",
+      "scripts/run_verification_suite.py": "ae82e1c226b349467b9a44e0f54325b3f7063800",
+      "scripts/verification_dependencies.json": "de1d18f74e8d196756c75d534fcbd8825d1bbca1",
+      "scripts/verification_matrix.json": "521173ffdb5aefc85d7d7be10cf3c4cb7b4be8bc",
+      "scripts/verification_plan.py": "0285434cc8460d17b5c14f963067fe285d0de2e8",
+      "scripts/verification_required.json": "db785d7dcc6d00ba9fb90866ac1f2d22bf16e641",
+      "scripts/verification_scope.json": "220ef0286fb43a755b83eba5198118d1315a47cb",
+      "tests/independent/mission.json": "e9ba0666e912d389533f72e529a9b3e25c93b571",
+      "tests/independent/mission_case.py": "baa8c2bdaf4cc1123d107d055f8d682241960c12",
+      "tests/independent/mission_oracle.py": "dab6d953a5e5e9402714e8d2c4a22f904814283a"
+    }
+  },
+  "interface": {
+    "repo": "myamazum/gmcnf-interface",
+    "commit": "fe32c42d107ceb20cf3702ca69354098b41f0866",
+    "tree": "d361e18f40e0e18230be9dbe932f0d24251664e7",
+    "version": "0.2.2"
+  }
+}

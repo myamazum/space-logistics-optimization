@@ -1,0 +1,43 @@
+name: Research tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  scientific-tests:
+    # Fork pull requests cannot access the private dependency credentials.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements/verification-constraints.txt
+      - name: Check out the compatible interface
+        uses: actions/checkout@v4
+        with:
+          repository: myamazum/gmcnf-interface
+          ref: fe32c42d107ceb20cf3702ca69354098b41f0866
+          token: ${{ secrets.GMCNF_INTERFACE_READ_TOKEN }}
+          persist-credentials: false
+          path: .ci/gmcnf-interface
+      - name: Check out the compatible CPN-Z3 and verification inputs
+        uses: actions/checkout@v4
+        with:
+          repository: myamazum/cpn-z3-solver-dev
+          ref: f183c1799257e9a85a024ec0b5b8dcbe18860dee
+          token: ${{ secrets.CPN_Z3_READ_TOKEN }}
+          persist-credentials: false
+          path: .ci/cpn-z3-solver
+      - name: Install the matching packages and verification dependencies
+        run: >-
+          python -m pip install
+          --constraint requirements/verification-constraints.txt
+          ./.ci/gmcnf-interface './.ci/cpn-z3-solver[smt]' '.[solver,verification]'
+      - name: Validate dependencies
+        run: python -m pip check
+      - name: Run the complete SLO verification inventory
+        run: python scripts/run_verification.py --cpn .ci/cpn-z3-solver

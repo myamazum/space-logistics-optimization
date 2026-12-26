@@ -1,0 +1,2 @@
+route_id,src,dst,start_step,start_day,duration_steps,duration_days,arrival_step,arrival_day,vehicle_type,propulsion_mode,trajectory_kind,option_id,delta_v_mps,tof_days_continuous,propellant_kg_at_2100kg,route_cost_usd,k1,k2,semi_major_axis_km,provenance
+R_DEPOT_170W_TO_UFO4_HT_2DAY_T000,DEPOT_170W,UFO4,0,0,1,2,1,2,high_thrust_specialized,high_thrust,two_impulse_geo_phasing,HT_2DAY,55.402411,1.024965,37.210355,427174.87,1,1,42941.24385,sample_fixture_not_canonical
