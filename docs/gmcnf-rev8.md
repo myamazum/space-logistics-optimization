@@ -1,43 +1,36 @@
-# GMCNF Rev8 MILP producer
+# Rev8: GMCNF-based MILP implementation (historical)
 
-Version 0.2.2 consumes the refactored `gmcnf-interface` build `0.2.2` as the sole problem, route,
-IR, trace, replay, and viewer contract owner. The adapter lowers canonical
-indices and affine fuel coefficients into Pyomo; it never recomputes route
-physics.
+This document records the Rev8 implementation. For current behavior, see [Compatibility](../COMPATIBILITY.md) and [API](api.md).
 
-Implemented physical semantics:
+Version 0.2.2 uses the problem, route table, IR and execution trace schemas, as well as the validation functions, provided by `gmcnf-interface` 0.2.2. The adapter converts the shared index sets and affine propellant consumption coefficients into a Pyomo model using the supplied route data.
 
-- finite node inventory, vehicle load/tank capacity, reserve, and conservation;
-- high-thrust wet-mass affine fuel and canonical fixed consumption;
-- route, service, and service-owned variable-transfer actions;
-- exact fixed-candidate and constrained free-search modes;
-- canonical mission goals and supported invariants as MILP constraints;
-- full snapshots, wet-mass provenance, solver status/version/runtime, common
-  trace export, replay, and Rev7 dual export.
+Supported constraints and features:
 
-Refill is never inferred merely from parking-node co-location. A refill must be
-declared as `PhysicalEffect.variable_transfers` on a canonical service. Explicit
-node/vehicle endpoints restrict the service binding. Route-level transfers,
+- finite node inventories, vehicle load and tank capacities, minimum propellant reserves, and resource balances;
+- affine propellant consumption as a function of wet mass for high-thrust transfers, and fixed propellant consumption;
+- route, service, and variable transfers associated with services;
+- optimization with and without a fixed candidate plan;
+- mission goals and supported invariants expressed as MILP constraints;
+- state data at every discrete time, wet mass used to compute propellant consumption, solver status, version and runtime, execution
+  trace export and validation, and export in the Rev7 format.
+
+The presence of a vehicle at a parking node does not imply that refilling is available. A refill must be
+declared as `PhysicalEffect.variable_transfers` in a service definition. Specifying the source and destination of a transfer restricts the eligible vehicles and nodes. Variable transfers during routes,
 autonomous or unbound machine transitions, direct machine-transition effects,
 unsupported objective coverage, and unsupported transfer directions fail at
-compile time instead of receiving different MILP/CPN meanings.
+compile time instead of being interpreted differently by the MILP and CPN-Z3 adapters.
 
-Every service transfer and negative fixed service effect reserves its source stock at each boundary in the half-open interval [start, finish):
+Every service transfer and negative fixed service effect reserves its source stock at each discrete time in the half-open interval [start, finish):
 `node_to_vehicle` reserves node inventory and `vehicle_to_node` reserves vehicle load.
-An incoming action that completes in the same step therefore cannot finance an
-outgoing action. Services with no required vehicle type, required tool, or
-variable transfer are node-only processes; they are outside the Rev8
-publication subset and fail during SLO lowering instead of acquiring an
-implicit vehicle binding. Commodities with `scope: global` are likewise outside
+An incoming action that completes in the same step therefore cannot supply resources to an outgoing action in that step. Services with no required vehicle type, required tool, or
+variable transfer are node-only processes; they are outside the input classes supported by Rev8 and are rejected during conversion to the MILP input format. Commodities with `scope: global` are likewise outside
 the Rev8 subset and are rejected explicitly rather than being treated as
 duplicated node/vehicle resources.
 
-A solver `optimal` result after fixing a candidate proves only the fixed
-subproblem. The exported original-problem claim is therefore `feasible`; global
-`optimal` is emitted only for an unfixed optimization solve.
+If the solver reports `optimal` for a fixed candidate plan, the result establishes optimality only for the restricted problem. The reported `optimality_claim` is therefore `feasible`. The result can be reported as `optimal` for the original problem when the MILP is solved without fixing a candidate plan, subject to numerical tolerances.
 
-Shared resource-bound invariants use the canonical `inventory_bound` syntax
-and are imposed at every boundary including the initial and terminal states.
+Inventory bounds specified as invariants use `inventory_bound`
+and are imposed at each discrete time, including the initial and final states.
 The MILP uses continuous resource variables and numerical feasibility
 tolerances. Standalone or guarded machine transitions, state-changing services
 of multiple steps, and indivisible asset/count commodities are outside the
@@ -50,25 +43,18 @@ PYTHONPATH=/path/to/gmcnf-interface/src:src \
 python -m pytest -q tests/library tests/artifacts tests/solver
 ```
 
-Cross-solver representative cases live in the canonical interface repository.
-The research release retains the physical visible-8 case, a fast paired smoke
-case, and the aggregate start-state regression table. The wider experimental
-case catalog remains runnable independently of packaging.
+Representative cases for comparing the solvers are stored in the interface repository.
+The research release retains the GMCNF-based scenario with eight identifiable customer satellites, a small case run with both solvers, and regression results for aggregate resource requirements at the start of services. The remaining experiments can be run separately from packaging.
 
 ## Rev8 research release
 
-The three-package artifact is assembled by the canonical interface repository.
-This repository delegates to it:
+The interface repository provides the build process for the research archive:
 
 ```bash
 make research-release
 ```
 
 It builds the exact `space-logistics-optimization==0.2.2` wheel, records the
-source commit or archive hash and dirty state, and includes the wheel and source
-snapshot in a flat research ZIP. A single manifest and top-level `SHA256SUMS`
-bind the packages, canonical inputs, solver settings, paired traces, replay
-report, and viewer artifact. A fresh environment smoke run is performed once.
-Strict supply-chain mechanisms such as nested self-hashed handoffs, HMAC keys,
-offline wheelhouses, and byte-identical double builds are intentionally outside
-the research-release threat model.
+source commit or archive hash and whether there are uncommitted changes, and includes the wheel and source
+snapshot in a flat research ZIP. The manifest and `SHA256SUMS` record the packages, input data, solver settings, execution traces from both solvers, validation report and visualization data. Installation and execution are checked in a fresh environment.
+The Rev8 release procedure does not require nested archives with their own checksums, HMAC signatures, an offline wheelhouse or two byte-identical builds.

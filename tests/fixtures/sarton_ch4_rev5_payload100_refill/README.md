@@ -1,7 +1,6 @@
-# Sarton Ch.4 Rev5 payload100-refill fixture
+# Regression test inputs: Sarton Chapter 4, Rev5, 100 kg payload and refill
 
-This fixture is the minimal regression input retained from the generated
-`analysis/v4_rev43/payload_sensitivity/payload100_refill/` run.  It keeps the
-MILP candidate, objective breakdown, and solve result needed by schema,
-visualization, and export tests without requiring the bulky generated analysis
-tree or solver `.lp` files to remain in the source release.
+These files contain the candidate plan, objective components and solver result
+from the earlier `analysis/v4_rev43/payload_sensitivity/payload100_refill/` run.
+They are used to test data validation, export and visualization. The original
+analysis directory and generated LP files are not required for these tests.

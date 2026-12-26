@@ -1,25 +1,18 @@
-# Windows And WSL Installation
+# Installation on Windows using WSL
 
-Linux or WSL2 is the supported route for the V7 research release. Native
-Windows installations may work, but solver wheels and native libraries vary by
-platform.
+The current SLO verification environment uses Linux. On Windows, use Windows
+Subsystem for Linux (WSL2) with the corresponding Python environment. Follow
+the installation steps in the [How-to guide](UserGuide.md), including the
+specified commits of gmcnf-interface and CPN-Z3.
 
-In WSL2, create a Python 3.11 environment and use the tested V7 constraints:
+The Rev7 installation used Python 3.11 and
+`requirements/rev7-dev-constraints.txt`. The current verification procedure
+uses `requirements/verification-constraints.txt`.
 
-```bash
-conda create -y --name slpy python=3.11 pip
-conda activate slpy
-python -m pip install \
-  --constraint requirements/rev7-dev-constraints.txt \
-  -e '.[dev,solver,visualization]'
-python -m pip check
-python -m pytest -q tests/library tests/artifacts tests/solver
-```
+SCIP and HiGHS are available through the package's solver dependencies.
+Gurobi is an optional commercial solver and requires a valid license.
+Additional installation notes are available in the [documentation index](README.md).
 
-SCIP is the reference open-source solver for the maintained MILP tests. See
-`docs/scip_installation_on_linux.md` for native solver notes. Gurobi remains an
-optional commercial backend and requires a valid local license.
-
-Any failed dependency check or scientific test is a failed installation; do not
-ignore it based on numerical tolerance without investigating the specific
-solver test and its documented tolerance.
+The current SLO tests have not established compatibility with native Windows.
+If `pip check` or a regression test fails, consult the reported dependency
+or solver error before interpreting the results.

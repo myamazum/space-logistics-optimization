@@ -1,17 +1,14 @@
-# GMCNF Rev8-3 SLO audit resolution
+# Rev8-3: Corrections following the GMCNF implementation review (historical)
 
-This record resolves the SLO findings in sections 5.1 and 5.2 of the Rev8-3
-viewer/common-interface audit. It supplements the normative compatibility
-description in `gmcnf-rev8.md`.
+This document records the corrections addressing sections 5.1 and 5.2 of the Rev8-3 review of the viewer and common interface. The current compatibility requirements are documented in [Compatibility](../COMPATIBILITY.md).
 
-The temporary combined instruction/audit was retired after its requirements
-were incorporated. This document is the SLO-specific implementation record;
+The earlier combined review document was retired after its requirements were incorporated. This document is the SLO implementation record.
 the corresponding CPN-Z3 record is
 `cpn-z3-solver-dev/doc/design/v5/gmcnf-rev8-3-audit-resolution.md`.
 
-## Transfer availability
+## Resource availability at service start
 
-The physical MILP keeps transfer effects at service completion, but constrains
+In Rev8-3, the MILP applies changes in resource quantities at service completion and constrains
 each transfer against the source state at service start:
 
 ```text
@@ -19,33 +16,26 @@ node_to_vehicle amount <= inventory[service node, commodity, start]
 vehicle_to_node amount <= vehicle_load[vehicle, commodity, start]
 ```
 
-This timing rule matches canonical replay and CPN-Z3. In particular, inventory
-or load delivered by another service at the same completion step is not yet
-available. The solver regression suite contains an exact two-vehicle candidate
-whose node balance would be nonnegative only by crediting a simultaneous
-incoming transfer; the corrected MILP classifies it as infeasible.
+This timing rule is consistent with the shared trace validation and CPN-Z3. Resources delivered by another service at the same completion time are unavailable at the start of the service. A regression test fixes a plan for two vehicles in which the final node inventory is nonnegative only because it includes the simultaneous incoming transfer. The corrected MILP classifies that plan as infeasible.
 
 ## Node-only services
 
-Rev8 publication uses a deliberately restricted service subset. A service must
+The Rev8 implementation supports a restricted set of services. A service must
 have at least one of:
 
 - `required_vehicle_types`;
 - `required_tools`;
 - `effect.variable_transfers`.
 
-A service with none of these signals is a node-only process. SLO does not yet
+A service with none of these attributes is a node-only process. SLO does not yet
 have a vehicle-independent service decision variable, so the adapter rejects
-such a service through the canonical `assert_publication_problem` gate before
-compilation, with a matching local lowering guard as defense in depth. It must
+such a service through `assert_publication_problem` before compilation and checks the same condition during the conversion to the MILP input format. It must
 not enumerate every vehicle and thereby silently add a presence requirement.
-This is a publication-subset limitation, not a claim that canonical GMCNF
-forbids node-only processes.
+This restriction applies to the Rev8 MILP model. The general GMCNF formulation may include node-only processes.
 
 ## Global commodities
 
-The Rev8 publication subset does not define solver parity for commodities with
-`scope: global`. The shared canonical publication gate and SLO lowering guard
+The Rev8 model does not support commodities with `scope: global`. Both the shared input validation and SLO adapter
 reject every such commodity; the adapter does not duplicate the resource across
 nodes and vehicles or omit it from the mathematical model.
 
@@ -62,35 +52,22 @@ The relevant tests are:
 
 ## Research release
 
-The active release path is the cross-package research artifact owned by
-`gmcnf-interface`:
+The research archive for this revision is built using `gmcnf-interface`:
 
 ```bash
 make research-release
 ```
 
 SLO contributes its exact `0.2.0` wheel, source snapshot, core/adapter/MILP
-tests, and MILP side of the representative paired runs. The flat artifact has
-one manifest and top-level `SHA256SUMS`; it records source commit and dirty
-state, wheel/source hashes, solver version/seed/options, canonical
-problem/route/IR hashes, common traces, and replay results. A fresh environment
+tests, and MILP side of the representative paired runs. The manifest and `SHA256SUMS` record the source commit, uncommitted changes, wheel and source hashes, solver version, random seed, options, input hashes, execution traces and validation results. A fresh environment
 install and import check is run once.
 
-Packaging does not duplicate the canonical interface release or require an
-SLO-specific nested handoff, sdist, HMAC key, offline wheelhouse, independent
-audit layer, or byte-identical second build. Those supply-chain mechanisms do
-not change the mathematical evidence and are outside the research-release
-scope.
+Packaging does not duplicate the interface's release procedure or require an
+separate nested SLO archive, sdist, HMAC key, offline wheelhouse, additional audit, or byte-identical second build. These mechanisms were outside the scope of the Rev8 research release.
 
-## Representative acceptance and tooling boundary
+## Representative cases and implementation scope
 
-The research artifact retains a paired physical Sarton case, a fast minimal
-paired case, and the exact aggregate start-state table. The broader negative
-and free-search catalog remains available as experimental validation but is not
-a packaging gate. MILP runs record seed `0`, solver version and options;
-successful paired cases retain both traces and the common replay report.
+The research artifact retains a Sarton case and a smaller case run with both solvers, and results for the aggregate resource requirements at service start. The remaining tests of invalid inputs and searches without a fixed plan can be run separately. They are omitted from the archive build checks. MILP runs record random seed `0`, solver version, and options. For cases that pass, results from both solvers and the shared trace validation report are retained.
 
 The graphical config editor and interactive orbit-route builder are deferred
-to Rev9. Rev8 SLO scope is the programmatic canonical problem, trajectory
-compiler/common IR input, MILP lowering, common trace/replay output, and
-read-only Viewer handoff.
+to Rev9. Rev8 SLO scope is the programmatic problem input, route table and IR, conversion to the MILP, trace export and validation, and export of data for the read-only viewer.

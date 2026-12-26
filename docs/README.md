@@ -1,30 +1,51 @@
 # SLO 文書一覧
 
-[リポジトリの入口](../README.md) ｜ [対応するソースと制約](../COMPATIBILITY.md) ｜ [試験・配布手順](../REPRODUCE.md)
+[README](../README.md) ｜ [対応バージョンと制約](../COMPATIBILITY.md) ｜ [試験・再現手順](../REPRODUCE.md)
 
 ## 現行の設計資料
 
-| 読む順序 | 文書 | 確認できること | 変更時に一緒に見直す箇所 |
-| --- | --- | --- | --- |
-| 1 | [システム設計](system-design.md) | 利用者、システム境界、機能分担、処理の流れ、要求間の関係 | 要求・入出力の変更時に検証表とAPI |
-| 2 | [How To](UserGuide.md) | 導入、期限の境界例、候補固定、Sarton、JSON出力 | API変更時にコード例を再実行 |
-| 3 | [理論](theory.md) | 時刻と占有、資源保存、燃料、期限、目的関数 | 制約変更時に実装対応表と独立例 |
-| 4 | [実装](implementation.md) | ファイル、変数、制約生成、ソルバーと再生処理 | 処理の移管時に依存先と試験 |
-| 5 | [API](api.md) | 公開関数、返り値、例外、入出力形式、CLI | 契約変更時に利用例と互換性文書 |
-| 6 | [検証](verification.md) | 要求ID、合否条件、独立性、検査の限界 | 試験登録・除外変更時に実行記録と照合 |
+| 文書 | 内容 | 関連する変更箇所 |
+| --- | --- | --- |
+| [システム設計](system-design.md) | 利用者、システム境界、機能分担、処理の流れ、要求間の関係 | 要求、入出力、検証方法 |
+| [使い方（How-to guide）](UserGuide.md) | インストール、サービス完了期限の例、計画の固定、Sarton第4章の例、JSON出力 | API、実行例 |
+| [理論](theory.md) | 時刻、排他制約、資源収支、推進剤消費量、期限、目的関数 | 数式、制約生成、検証用の参照計算 |
+| [実装](implementation.md) | ソースコードの構成、変数と制約、ソルバー、履歴検証 | 処理の依存関係、試験 |
+| [API](api.md) | 公開関数、引数と戻り値、例外、データ形式、CLI | 入出力仕様、利用例 |
+| [検証](verification.md) | 要求ID、合否条件、試験の独立性、検証範囲と限界 | 試験登録、除外理由、実行結果 |
 
-例としてサービス期限を調べる場合は、要求 `G01` → 理論 `T4` → 実装 `_add_verification_constraints` → `test_milp_from_source` の順に読みます。実行結果はコミットごとの記録として管理し、試験登録の正本はCPN-Z3側に置きます。
+サービス完了期限を調べる場合は、要求 `G01`、数式 `T4`、実装 `_add_verification_constraints`、試験 `test_milp_from_source` の順に参照します。試験の実行結果は対象コミットごとに記録します。必須試験の登録情報はCPN-Z3リポジトリで管理します。
 
-## 環境別の参考資料
+## 用語と表記
 
-- 原版の構成は [upstream統合記録](upstream-dev-integration.md)、[原版README](upstream/README.md)、[クラス図](class_diagram.md)、[チュートリアル](tutorial.md) を参照してください。原版のPoetry環境と現行パッケージの依存関係は別です。
-- 原版・個別環境用の資料に [Poetry](poetry_installation.md)、[Windows](windows_installation_guide.md)、[SCIP](scip_installation_on_linux.md)、[IPOPT](ipopt_installation.md)、[Gurobi](gurobi_installation.md)、[Gurobi Linux](gurobi_installation_on_linux.md)、[比較メモ](gurobi-vs-scip.md) があります。導入手順はまず現行のHow Toを参照してください。
+一般的な専門用語には、必要に応じて英語表記を添えます。実装固有の名称はAPIやデータ形式の識別子として明示します。
+
+| 文書での表記 | 英語表記・意味 |
+| --- | --- |
+| 混合整数線形計画法 | Mixed-Integer Linear Programming（MILP） |
+| 一般化多品種ネットワークフロー | Generalized Multi-Commodity Network Flow（GMCNF） |
+| 軌道上サービス | On-Orbit Servicing（OOS） |
+| 推進剤 | propellant。酸化剤を含む推進用の物質を指す。 |
+| 実行可能解 | feasible solution。すべての制約を満たす解。 |
+| 実行不可能 | infeasible。すべての制約を満たす解が存在しないこと。 |
+| 中間表現 | intermediate representation（IR）。SLOとCPN-Z3が参照するデータ構造。 |
+| 経路候補 | 実装のroute opportunity。出発地、到着地、出発時刻、所要時間などが定まった経路の選択肢。 |
+| 候補計画の固定 | 実装のfixed candidate。経路、サービス、移送量の全部または一部を指定して制約を満たすか調べる。 |
+| 実行履歴の検証 | 実装のreplay validation。保存された行動・状態を入力と制約に照らして検証する。 |
+| 比較用の利益評価式 | 実装のaction score（`sarton_ch4_action_profit_usd.v1`）。サービス収入からサービス遅延費用と経路利用費用を引く。一般的な評価指標の名称ではない。 |
+| ALC | Augmented Lagrangian Coordination。分解した部分問題の共有変数を拡張ラグランジュ法で調整する手法。 |
+
+`GmcnfProblem`、`ExecutionTrace`、`Grid`、`L0`～`L5` などは既存の型、機能、検査項目の名称です。ソース中の名称と対応させるため、そのまま記載します。
+
+## upstreamの資料と環境別の参考資料
+
+- [upstreamのREADME](upstream/README.md)、[統合記録](upstream-dev-integration.md)、[クラス図](class_diagram.md)、[チュートリアル](tutorial.md) には、upstreamから継承した機能の構成と利用方法を記載しています。upstreamのPoetry環境と現行パッケージの依存関係は異なります。
+- [Poetry](poetry_installation.md)、[Windows](windows_installation_guide.md)、[SCIP](scip_installation_on_linux.md)、[IPOPT](ipopt_installation.md)、[Gurobi](gurobi_installation.md)、[LinuxでのGurobi](gurobi_installation_on_linux.md)、[GurobiとSCIPの比較](gurobi-vs-scip.md) は、upstream、個別環境、または過去のソルバー比較に関する参考資料です。現行環境の導入は [使い方](UserGuide.md) を参照してください。
 
 ## 過去の設計と検証記録
 
-| 世代 | 一次記録 | 読む際の注意 |
+| 世代 | 設計・検証資料 | 注意事項 |
 | --- | --- | --- |
-| Rev8 | [GMCNF連携](gmcnf-rev8.md)、[監査の修正](gmcnf-rev8-3-audit-resolution.md)、[共有資源の監査](gmcnf-rev8-final-audit-closure.md) | 修正の由来を確認する資料です。現行の対応範囲は [COMPATIBILITY](../COMPATIBILITY.md) を参照します。 |
-| Rev7 | [最終報告](v7-closeout.md)、[主張一覧](v7-claim-matrix.json)、[モデル](model-notes-rev7.md)、[配布構成](release-zip-layout-rev7.md)、[当時の残件](v8-backlog.md) | `rev7-final` の報告です。過去版にだけ存在するファイルへの参照や当時の合否を含みます。 |
+| Rev8 | [GMCNF連携](gmcnf-rev8.md)、[監査結果への対応](gmcnf-rev8-3-audit-resolution.md)、[共有在庫に関する修正](gmcnf-rev8-final-audit-closure.md) | 修正の経緯を示す。現行の対応範囲は [Compatibility](../COMPATIBILITY.md) を参照する。 |
+| Rev7 | [最終報告](v7-closeout.md)、[検証結果一覧](v7-claim-matrix.json)、[モデル](model-notes-rev7.md)、[配布構成](release-zip-layout-rev7.md)、[当時の開発予定](v8-backlog.md) | `rev7-final` の記録。過去版にだけ存在するファイルへの参照や当時の試験結果を含む。 |
 
-旧版の作業用データ、生成された解析結果や論文PDFは現行リポジトリに含めていません。
+過去の作業用データ、生成された解析結果、論文PDFは現行リポジトリに含めていません。

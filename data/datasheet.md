@@ -1,7 +1,8 @@
-# Dataset Datasheet
+# Dataset descriptions
 
-| ID | Validation scope | Source | Notes | File |
-| --- | --- | --- | --- | --- |
-| sarton-ch4-visible | Rev7 maintained smoke/regression route | Sarton Ch.4-inspired visible/labeled GEO reconstruction | Requires canonical route table from `cpn-z3-solver` via `SARTON_CH4_ROUTE_TABLE` or `canonical_route_table=...`. | `data/dataset_sarton_ch4_shortterm_visible.py` |
+| Dataset | Origin | Current verification scope | File |
+| --- | --- | --- | --- |
+| `sarton-ch4-visible` | Reconstruction of eight customer satellites identifiable from the public figures and tables in Sarton du Jonchay's 2022 dissertation, Chapter 4 | Dataset construction, model construction, candidate export and regression tests. A full reproduction of the original ten-customer dataset is outside this scope. | [dataset_sarton_ch4_shortterm_visible.py](dataset_sarton_ch4_shortterm_visible.py) |
+| `dataset_usecase*.py` | Earlier OOS/mission planning studies | Historical examples retained in the repository. Their results are outside the current GMCNF/MILP verification suite unless explicitly included in a registered test. | [data directory](./) |
 
-Generic `dataset_usecase*.py` files are pre-Rev7 development material and are not part of the curated source release.
+For the installed package, use `build_visible_labeled_8geo_dataset(route_table=...)` or set `SARTON_CH4_ROUTE_TABLE`. The route table is maintained by CPN-Z3. See the [How-to guide](../docs/UserGuide.md) for an example.

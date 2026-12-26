@@ -4,11 +4,8 @@
 
 - Base the development branch on upstream main bf29ce2 without replacing
   its generic Pyomo/ALC code with an older snapshot.
-- Restore the verified GMCNF/MILP producer and its tests; pin the matching
-  CPN-Z3 dev-tcpn and interface sources.
-- Run all active SLO cases from the CPN registry, including independent
-  deadline, inventory, fuel and fixed-candidate checks. Fail on missing or
-  skipped cases.
+- Restore the tested GMCNF/MILP implementation and its tests. Specify the compatible commits of CPN-Z3 (`dev-tcpn`) and gmcnf-interface.
+- Run every SLO test registered in CPN-Z3, including independent checks of deadlines, inventory, propellant, and fixed plans. Fail if required tests are missing or skipped.
 
 ## 0.2.2 (verification integration)
 
@@ -22,8 +19,7 @@
   interface build in compile and trace metadata.
 - Validate canonical problem, route table and common IR and reject conflicting
   flattened compile data. Use canonical resource ordering and route physics.
-- Reserve shared input stock across the complete service interval, including
-  fixed withdrawals, and bound resource production for repeatable actions.
-- Apply normalized inventory invariants to all boundaries and enforce route
+- Constrain aggregate resource requirements during service execution, including fixed withdrawals. Bound resource production for repeatable actions.
+- Apply normalized inventory bounds at every discrete time and enforce route
   arrival deadlines. Restrict machine bindings to the supported Grid subset.
 - Update installation, provenance, CI and regression tests.

@@ -1,6 +1,8 @@
-# gurobi-vs-scip
+# Gurobi and SCIP: recorded performance comparison (historical)
 
-## Result
+These results were recorded in 2025 at the commits listed below. They have not been reproduced for the current SLO version.
+
+## Results
 
 | Dataset (commit, date) | Solver | Original Rows | Original Vars (bin / general int / cont) | Post-Presolve Rows | Post-Presolve Vars | Row Reduction | Var Reduction | Presolve Time (s) | Total Solve Time (s) | Nodes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -11,10 +13,10 @@
 | dataset_Isaji (2a7f26a, 2025/08/30) | gurobi | 4,457 | 288 / 288 / 2,887 | 395 | 660 (80 bin / 88 int / 492 cont) | 4,457 → 395 (−91.1%) | 3,463 → 660 (−80.9%) | 0.02 | 0.17 | 1 |
 | dataset_Isaji (2a7f26a, 2025/08/30) | scip | 4,457 | 288 / 288 / 2,887 | 768 | 572 (77 bin / 71 int / 424 cont) | 4,457 → 768 (−82.8%) | 3,463 → 572 (−83.5%) | 0.09 (0.04 + 0.05) | 9.39 | 1 |
 
-- Gurobi’s aggressive presolve collapses the Use Case 1 model to ~1k rows/vars in under half a second, leaving a tiny root node that solves immediately.
-- SCIP retains a much larger post-presolve model (46k rows, 49k vars) on Use Case 1 and spends the bulk of its 37 s runtime in presolve (29 s), though it also closes the gap at the root without branching.
-- On Use Case 2 the models expand by ~10×, yet Gurobi still trims to ~3k rows/vars and finishes in 5.8 s, while SCIP invests 65 s in presolve to reach a 5.6k×7.9k core before solving the root in ~9 s.
-- Both solvers hit optimality with a single processed node across the logged runs; differences stem from presolve strength/timing, remaining LP sizes, and time-limit settings. The simplified Isaji case shows both solvers clearing a mid-size model in under 10 seconds, with SCIP spending proportionally longer in presolve while Gurobi resolves within milliseconds.
+- Use Case 1: Gurobi reduces the model to 963 rows and 1,212 variables in presolve (0.36 s). SCIP retains 46,174 rows and 49,386 variables and spends 29.43 s of its 37.01 s total runtime in presolve.
+- Use Case 2: The original model has 2,660,764 rows. Gurobi reduces it to 3,285 rows and solves it in 5.75 s. SCIP retains 7,929 rows and requires 74.45 s in total, including 65.50 s in presolve.
+- In the Isaji case, the total runtimes are 0.17 s and 9.39 s for Gurobi and SCIP, respectively. Presolve takes 0.02 s and 0.09 s, respectively.
+- Each recorded run processes one node in the branch-and-bound tree. In these runs, the observed differences in runtime coincide with differences in presolve and the sizes of the remaining models. The measurements do not establish a general performance ranking or isolate the causes of the runtime differences.
 
 ## History
 

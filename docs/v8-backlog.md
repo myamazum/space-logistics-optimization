@@ -1,11 +1,10 @@
-# V8 Backlog
+# Planned developments after Rev7 (historical)
 
-V8 will add the physical-model capabilities excluded from `rev7-final`:
+At the end of Rev7, the following additions were planned. See [Compatibility](../COMPATIBILITY.md) for current support.
 
-- finite vehicle-bipropellant depot loading with separate propulsion and
-  customer-monopropellant tanks;
+- refill of the service vehicle's bipropellant tanks from a depot with finite stock, with separate tanks for propellant used for propulsion and monopropellant supplied to customers;
 - wet-mass-dependent route propellant and cost recomputation;
-- shared transfer amount/time export for MILP-to-CPN fixed verification;
-- checkpointed, seed-aware solution-space measurement with exhaustion proofs.
+- export of transfer quantities and times for verification of a fixed MILP plan in CPN-Z3;
+- recording search checkpoints and random seeds, and determining whether feasible plan enumeration is exhaustive.
 
-These are not V7 implementation claims.
+These features were outside the scope of Rev7.

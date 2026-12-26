@@ -1,22 +1,23 @@
-# Rev8 Research Reproduction
+# Reproducing tests and research results
 
-`space-logistics-optimization` is the MILP producer. Canonical GMCNF schemas,
-route/IR compilation, common trace, and replay are provided by the exact
-`gmcnf-interface==0.2.2` dependency with the tested build `0.2.2`. The Sarton route opportunity table is
-provided by `cpn-z3-solver`:
+SLO generates mission plans using MILP. The shared `gmcnf-interface` library
+provides the GMCNF input schemas, route table, intermediate representation (IR),
+execution trace format and trace validation. The compatible version is 0.2.2.
+See the [tested revisions](COMPATIBILITY.md) for the exact commits.
+
+For the Sarton Chapter 4 example, CPN-Z3 provides the following route table:
 
 ```text
 cpn-z3-solver/config/v4/sarton/canonical/sarton_ch4_route_opportunities.csv
 ```
 
-Pass that file explicitly with `route_table=...` or with
-`SARTON_CH4_ROUTE_TABLE` for legacy Sarton entry points.
+Supply its path via the `route_table` argument or the
+`SARTON_CH4_ROUTE_TABLE` environment variable.
 
-## Development verification
+## Verification tests
 
-Install the exact separate CPN-Z3 and interface checkouts identified in
-[the source lock](requirements/cpn-source-lock.json). Then run the maintained
-SLO portion of the requirement-driven test suite:
+Install the dependency revisions specified in [requirements/cpn-source-lock.json](requirements/cpn-source-lock.json).
+Run the SLO tests registered in the CPN-Z3 verification suite:
 
 ```bash
 python -m pip install /path/to/gmcnf-interface '/path/to/cpn-z3-solver[smt]'
@@ -25,22 +26,29 @@ python -m pip check
 python scripts/run_verification.py --cpn /path/to/cpn-z3-solver
 ```
 
-The runner uses the original CPN registry, source-level independent reference
-and canonical table from the specified checkout. It checks individual
-mandatory case IDs against JUnit results, requires every active file, and
-rejects skipped tests. Local verification reports are in `verification-output/`.
-It does not run the other repositories' complete suites or the Lean audit.
+The script uses the test registry, independent reference calculation, and
+route table from the specified CPN-Z3 checkout. It compares the required test
+IDs with the JUnit XML results, checks that each registered test file was
+executed, and fails if any tests are missing, skipped, duplicated or failing.
+Reports are written to `verification-output/`. The full test suites of
+CPN-Z3 and gmcnf-interface, and the Lean theorem checks, are outside the scope
+of this command.
+
+For installation and small examples, see the [How-to guide](docs/UserGuide.md).
+For the tests and their relationship to requirements, see [Verification](docs/verification.md).
 
 ## Research release
 
-Build the three-package research artifact from any of the sibling repositories:
+Build the archive containing SLO, gmcnf-interface and CPN-Z3 from any of the
+three sibling repositories:
 
 ```bash
 make research-release
 ```
 
-From this repository the target delegates to `gmcnf-interface`. Override
-checkout locations or the interpreter when necessary:
+In SLO, this target invokes the corresponding build process provided by
+gmcnf-interface. Specify the checkout locations and Python interpreter if
+necessary:
 
 ```bash
 make research-release \
@@ -49,15 +57,14 @@ make research-release \
   PYTHON=/path/to/python
 ```
 
-The active release path builds one wheel for each package, takes one source
-snapshot for each repository, runs representative paired MILP/CPN-Z3 cases,
-and retains the normalized problem, route table, common IR, execution traces,
-replay report, solver status, and viewer bundle. Its single manifest records
-package versions and commits, dirty state, wheel/source hashes, solver versions,
-seeds/options, and problem/route/IR hashes. `SHA256SUMS` covers the flat
-artifact payload.
+The build process creates a wheel and a source snapshot for each package.
+It runs representative cases using MILP and CPN-Z3 and includes the normalized
+problem, route table, IR, execution traces, trace validation report, solver
+status and visualization data. The manifest records package versions, source
+revisions, uncommitted changes, file hashes, solver versions and options, and
+random seeds. `SHA256SUMS` lists the checksums of the files in the archive.
 
-Release packaging is intentionally separate from the wider experimental test
-catalog. HMAC signing, an offline wheelhouse, nested handoffs, clean-worktree
-hard failures, and byte-identical double builds are not required for the
-research release.
+This archive contains selected evidence for reproducing the research results.
+The complete verification suite can be run separately. The release procedure
+does not require HMAC signatures, an offline wheelhouse, a clean working tree,
+nested archives, or two byte-identical builds.

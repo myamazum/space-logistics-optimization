@@ -1,24 +1,16 @@
-# Rev7 Model Notes for the Sarton Ch.4 Comparison Route
+# Rev7: Model for comparison with Sarton Chapter 4 (historical)
 
-This note is the compact entry point for the model background used by the
-closed V7 line. Longer GMCNF, Petri-net, and CPNML notes are historical context and are
-preserved under `docs/old/rev7/`.
+This note describes the model used in the completed Rev7 study. Earlier GMCNF, Petri net and CPNML notes are in the historical source archive. See [Theory](theory.md) for the current formulation.
 
-## Current model boundary
+## Model scope in Rev7
 
-`space-logistics-optimization` is the MILP producer.  It builds the
-Sarton-Chapter-4-inspired visible/labeled GEO data set, solves the mixed-integer
-candidate scheduling problem, and exports a `MilpResultBundle` containing the
-selected route and service action tuples.
+`space-logistics-optimization` builds a dataset for the eight GEO customer satellites identifiable in Sarton Chapter 4, solves the MILP scheduling problem, and exports a `MilpResultBundle` containing the selected routes and services.
 
-`cpn-z3-solver` is the bounded verifier. It consumes the fixed MILP-selected
-action tuple set and checks bounded feasibility under resource, timing, and
-procedure constraints. Objective-free CPN-Z3 witnesses are post-scored feasible
-alternatives, not optimization results.
+`cpn-z3-solver` checks whether the plan selected by MILP satisfies resource, timing and procedure constraints within the specified finite horizon. Other feasible plans obtained by CPN-Z3 without an objective function are evaluated after the search. This does not establish their optimality.
 
-## Data ownership
+## Route data
 
-The canonical route opportunity table is owned by `cpn-z3-solver`:
+The canonical route opportunity table is maintained in `cpn-z3-solver`:
 
 ```text
 cpn-z3-solver/config/v4/sarton/canonical/sarton_ch4_route_opportunities.csv
@@ -30,7 +22,7 @@ locations.
 
 ## Retained source-release inputs
 
-The source release keeps only reusable package code, compact example data,
+The source release contains reusable package code, compact example data,
 notebooks, tests, and the minimal fixture at:
 
 ```text

@@ -1,58 +1,38 @@
-# Prerequisites
-In your Linux home directory, create a new directory "opt" by 
-```shell
-cd ~
-mkdir -p opt
-```
-Also make sure you have conda:
+# Gurobi installation on Linux
+
+This is an installation example retained for experiments using Gurobi 11.0.3. It is not a requirement for the default HiGHS workflow described in [How to use SLO](UserGuide.md).
+
+## Download and extract
+
+Download the Linux package from the [Gurobi download center](https://www.gurobi.com/downloads/gurobi-software/) and extract it under your home directory. For the version used in this example:
+
 ```sh
-conda --version
-```
-# Download solver
-Download and extract solver package (adjust Gurobi version if needed)
-```shell
-cd opt
-wget https://packages.gurobi.com/11.0/gurobi11.0.3_linux64.tar.gz
-tar xvfz gurobi11.0.3_linux64.tar.gz
+mkdir -p "$HOME/opt"
+cd "$HOME/opt"
+tar -xzf gurobi11.0.3_linux64.tar.gz
 ```
 
-Alternatively, download Gurobi software from [download center](https://www.gurobi.com/downloads/gurobi-software/) and place it your `~/opt` directory.
-# Environmental Variable Setup
-Setup environmental variables.
-Adjust Gurobi version and shell (`.zshrc` instead of `.bashrc`, etc)
-```sh
-echo `export GUROBI_HOME="/opt/gurobi1101/linux64"` >> ~/.bashrc
-echo `export PATH="${PATH}:${GUROBI_HOME}/bin"` >> ~/.bashrc
-echo `export LD_LIBRARY_PATH="${LD_LIBRARY_PATH}:${GUROBI_HOME}/lib"` >> ~/.bashrc
-source ~/.bashrc
-```
-# License Setup 
-Create a new conda environment for Gurobi license setup, and install gurobi module.
-**Make your gurobi module version is the same as the downloaded solver version**
-```sh
-conda create -n gurobi_setup python=3.11 -y
-conda activate gurobi_setup
-conda config --add channels http://conda.anaconda.org/gurobi
-conda install gurobi=11.0.3 -y
-```
-Then authenticate your licensee via `grbgetkey` command:
-```sh
-grbgetkey YOUR/GUROBI/KEY
-```
-Save your license file `gurobi.lic` in `~` (if placed somewhere else, configure the environemnt variable so it can be in the path).
+## Environment variables
 
-# Test Installation
-```shell
-cd ~
-gurobi_cl $GUROBI_HOME/examples/data/afiro.mps
-```
-if not working,
+Set the paths to match the extracted directory:
+
 ```sh
-cd ~/opt/gurobi1103/linux64/examples/data/
-gurobi_cl ./afiro.mps
+export GUROBI_HOME="$HOME/opt/gurobi1103/linux64"
+export PATH="$GUROBI_HOME/bin:$PATH"
+export LD_LIBRARY_PATH="$GUROBI_HOME/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+command -v gurobi_cl
 ```
-if not working,
+
+To use these settings in subsequent shell sessions, add the export commands to your shell configuration file (for example, `~/.bashrc` for Bash).
+
+## License and Python environment
+
+Follow the licensing instructions for your Gurobi installation. The original workflow used `grbgetkey` for license activation and a Python environment with a matching Gurobi version. Keep the license key and license file out of this repository.
+
+## Installation check
+
 ```sh
-cd ~/opt/gurobi1003/linux64/examples/data/
-gurobi_cl ./afiro.mps
+gurobi_cl "$GUROBI_HOME/examples/data/afiro.mps"
 ```
+
+This example depends on the installed Gurobi version, the package layout and a valid license. The licensed solver was not reinstalled or tested as part of the documentation revision.
